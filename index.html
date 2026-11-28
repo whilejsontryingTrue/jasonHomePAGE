@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="paper">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your Name — homepage</title>
+  <meta name="description" content="My personal homepage, drawn like a page of manga.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Pick light/dark before the page draws, so it never flashes -->
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.add("js");
+      try {
+        var saved = localStorage.getItem("theme");
+        var dark = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches;
+        root.dataset.theme = saved || (dark ? "ink" : "paper");
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- ===== Mascot drawings (an onigiri). Used everywhere with <use href="#oni-..."> ===== -->
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <defs>
+      <clipPath id="oni-clip">
+        <path d="M50 8C60 8 93 60 93 74C93 90 80 94 50 94C20 94 7 90 7 74C7 60 40 8 50 8Z"/>
+      </clipPath>
+
+      <g id="oni-body">
+        <path d="M50 8C60 8 93 60 93 74C93 90 80 94 50 94C20 94 7 90 7 74C7 60 40 8 50 8Z" fill="#fff"/>
+        <g clip-path="url(#oni-clip)">
+          <rect x="31" y="69" width="38" height="30" fill="#000"/>
+          <path d="M37 72v24M45 72v24M53 72v24M61 72v24" stroke="#3d3d3d" stroke-width="1.2"/>
+        </g>
+        <path d="M50 8C60 8 93 60 93 74C93 90 80 94 50 94C20 94 7 90 7 74C7 60 40 8 50 8Z" fill="none" stroke="#000" stroke-width="3" stroke-linejoin="round"/>
+        <g fill="none" stroke="#b5b5b5" stroke-width="1.2" stroke-linecap="round">
+          <path d="M28 70q2 -1.5 4 0"/><path d="M70 66q2 -1.5 4 0"/><path d="M46 30q2 -1.5 4 0"/><path d="M22 80q2 -1.5 4 0"/><path d="M76 82q2 -1.5 4 0"/>
+        </g>
+      </g>
+      <g id="oni-blush" stroke="#8c8c8c" stroke-width="1.5" stroke-linecap="round">
+        <path d="M27 64l3-4M31 64l3-4M35 64l3-4"/>
+        <path d="M62 64l3-4M66 64l3-4M70 64l3-4"/>
+      </g>
+
+      <symbol id="oni-smile" viewBox="0 0 100 100">
+        <use href="#oni-body"/>
+        <ellipse cx="38" cy="53" rx="3.4" ry="4.4"/><ellipse cx="62" cy="53" rx="3.4" ry="4.4"/>
+        <circle cx="39.2" cy="51.4" r="1.1" fill="#fff"/><circle cx="63.2" cy="51.4" r="1.1" fill="#fff"/>
+        <path d="M46 61q4 4 8 0" fill="none" stroke="#000" stroke-width="2.2" stroke-linecap="round"/>
+        <use href="#oni-blush"/>
+      </symbol>
+
+      <symbol id="oni-wink" viewBox="0 0 100 100">
+        <use href="#oni-body"/>
+        <ellipse cx="38" cy="53" rx="3.4" ry="4.4"/>
+        <circle cx="39.2" cy="51.4" r="1.1" fill="#fff"/>
+        <path d="M57 54q5-6 10 0" fill="none" stroke="#000" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M45 60q5 8 10 0z" fill="#000"/>
+        <use href="#oni-blush"/>
+        <circle cx="88" cy="44" r="6" fill="#fff" stroke="#000" stroke-width="2.5"/>
+        <path d="M95 34q4 4 1 9M91 30q6 6 2 13" fill="none" stroke="#000" stroke-width="1.6" stroke-linecap="round"/>
+      </symbol>
+
+      <symbol id="oni-shock" viewBox="0 0 100 100">
+        <use href="#oni-body"/>
+        <path d="M40 27v8M46 24v11M52 24v11M58 27v8" stroke="#000" stroke-width="1.4"/>
+        <circle cx="37" cy="52" r="6.5" fill="#fff" stroke="#000" stroke-width="2.2"/>
+        <circle cx="63" cy="52" r="6.5" fill="#fff" stroke="#000" stroke-width="2.2"/>
+        <circle cx="37" cy="52" r="1.9"/><circle cx="63" cy="52" r="1.9"/>
+        <ellipse cx="50" cy="65" rx="3.2" ry="4.2"/>
+        <path d="M76 30q5 7 0 10q-5-3 0-10z" fill="#fff" stroke="#000" stroke-width="1.6" stroke-linejoin="round"/>
+      </symbol>
+
+      <symbol id="oni-sleep" viewBox="0 0 100 100">
+        <use href="#oni-body"/>
+        <path d="M33 54q5 4 10 0M57 54q5 4 10 0" fill="none" stroke="#000" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M48 63q2 1.6 4 0" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round"/>
+        <path d="M56 66q3 5 0 7q-3-2 0-7z" fill="#fff" stroke="#000" stroke-width="1.3"/>
+        <use href="#oni-blush"/>
+      </symbol>
+
+      <symbol id="oni-run" viewBox="0 0 100 100">
+        <path d="M38 92l-9 7M62 92l9 5" stroke="#000" stroke-width="3" stroke-linecap="round"/>
+        <use href="#oni-body"/>
+        <path d="M33 49l8 4-8 4M67 49l-8 4 8 4" fill="none" stroke="#000" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M45 60q5 8 10 0z" fill="#000"/>
+        <use href="#oni-blush"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <div class="layout">
+    <!-- ===== Sidebar ===== -->
+    <aside class="side">
+      <a class="brand" href="#top">
+        <svg class="brand__oni" aria-hidden="true"><use href="#oni-smile"/></svg>
+        <span data-config="handle">yourname</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="#top">Home</a>
+        <a href="#projects">Projects</a>
+        <a href="#" data-config-href="blogUrl">Blog</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="side__foot">
+        <button class="theme-toggle" type="button" aria-label="Switch to dark pages">
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
+        </button>
+      </div>
+    </aside>
+
+    <main id="main" class="page">
+      <header class="chapter" id="top">
+        <span class="chapter__no" lang="ja">第1話</span>
+        <h1 class="chapter__title" data-config="chapterTitle">Hello, world</h1>
+      </header>
+
+      <!-- ===== The manga page: every panel is a box in this grid ===== -->
+      <section class="grid" aria-label="About me">
+
+        <!-- Intro -->
+        <article class="panel panel--intro reveal">
+          <div class="halftone" aria-hidden="true"></div>
+          <span class="sfx sfx--intro" aria-hidden="true">ジャーン</span>
+          <svg class="oni oni--intro" aria-hidden="true"><use href="#oni-smile"/></svg>
+          <div class="intro__bubbles">
+            <p class="bubble bubble--left" data-config-html="intro">Hi, I'm <strong>Your Name</strong>! I'm a student developer based in Your City.</p>
+            <p class="bubble bubble--left" data-config="about">I like building small web things and learning new tools. This page collects my projects and notes.</p>
+          </div>
+        </article>
+
+        <!-- Hello -->
+        <article class="panel panel--hello reveal">
+          <svg class="lines" data-lines="speed" data-from="right" data-seed="3" aria-hidden="true"></svg>
+          <p class="bubble bubble--thought" data-config="hello">Hope you enjoy your visit!</p>
+          <span class="sfx sfx--hello" aria-hidden="true">ピョコ</span>
+          <svg class="oni oni--hello" aria-hidden="true"><use href="#oni-wink"/></svg>
+        </article>
+
+        <!-- Tall decorative panel -->
+        <article class="panel panel--tone reveal">
+          <div class="halftone" aria-hidden="true"></div>
+          <div class="sfx-stack" aria-hidden="true">
+            <span class="sfx-col sfx-col--big">カタカタ</span>
+            <span class="sfx-col">カタ</span>
+          </div>
+          <p class="narration panel--tone__note" data-config="toneNote">Meanwhile, somewhere in a terminal…</p>
+        </article>
+
+        <!-- GitHub profile -->
+        <article class="panel panel--profile reveal">
+          <div class="profile">
+            <div class="avatar">
+              <img id="gh-avatar" alt="" width="58" height="58" hidden>
+              <svg class="avatar__oni" aria-hidden="true"><use href="#oni-smile"/></svg>
+            </div>
+            <div class="profile__text">
+              <p class="profile__name" id="gh-name" data-config="name">Your Name</p>
+              <p class="profile__user">@<span data-config="github">your-github-username</span></p>
+            </div>
+          </div>
+          <p class="profile__bio" id="gh-bio" data-config="bio">Writing code one panel at a time.</p>
+          <dl class="stats">
+            <div><dt>Repos</dt><dd id="gh-repos">6</dd></div>
+            <div><dt>Followers</dt><dd id="gh-followers">12</dd></div>
+            <div><dt>Following</dt><dd id="gh-following">20</dd></div>
+          </dl>
+        </article>
+
+        <!-- Latest post (one panel split by a diagonal gutter) -->
+        <a class="panel panel--post panel--link reveal" href="#" data-config-href="latestPost.url">
+          <div class="split split--a" aria-hidden="true">
+            <div class="halftone"></div>
+            <svg class="lines" data-lines="speed" data-from="left" data-seed="11"></svg>
+            <span class="sfx sfx--dash">ダッ</span>
+            <svg class="oni oni--run"><use href="#oni-run"/></svg>
+          </div>
+          <div class="gutter" aria-hidden="true"></div>
+          <div class="split split--b">
+            <span class="narration narration--tag">Latest post</span>
+            <h2 class="post__title" data-config="latestPost.title">How I drew my homepage like a manga page</h2>
+            <p class="post__excerpt" data-config="latestPost.excerpt">Screentone with CSS gradients, focus lines with a little JavaScript, and an onigiri who refuses to sit still.</p>
+            <p class="post__date" data-config="latestPost.date">November 2026</p>
+          </div>
+          <span class="burst" aria-hidden="true"><span>New!</span></span>
+          <span class="arrow-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+        </a>
+
+        <!-- Focus lines -->
+        <article class="panel panel--focus reveal">
+          <svg class="lines" data-lines="focus" data-cy="0.56" data-seed="5" aria-hidden="true"></svg>
+          <p class="shout"><span data-config="shout">It works?!</span></p>
+          <svg class="oni oni--shock" aria-hidden="true"><use href="#oni-shock"/></svg>
+          <span class="sfx sfx--focus" aria-hidden="true">ドン</span>
+        </article>
+
+        <!-- Contribution calendar -->
+        <article class="panel panel--cal reveal">
+          <div class="cal__side">
+            <p class="bubble bubble--down">Here's my GitHub calendar!</p>
+            <svg class="oni oni--peek" aria-hidden="true"><use href="#oni-smile"/></svg>
+          </div>
+          <div class="cal">
+            <div class="cal__scroll">
+              <div class="cal__grid" id="cal-grid" role="img" aria-label="GitHub contributions over the last year"></div>
+            </div>
+            <div class="cal__foot">
+              <span><strong id="cal-total">–</strong> contributions in the last year</span>
+              <span class="legend" aria-hidden="true">Less <i></i><i data-l="1"></i><i data-l="2"></i><i data-l="3"></i><i data-l="4"></i> More</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Now playing -->
+        <article class="panel panel--music reveal">
+          <div class="music__art" aria-hidden="true">
+            <div class="record"></div>
+            <div class="sleeve"><div class="halftone"></div><span>♪</span></div>
+          </div>
+          <p class="music__label">On repeat</p>
+          <p class="music__title"><a href="#" data-config-href="nowPlaying.url" data-config="nowPlaying.title">Song Title</a></p>
+          <p class="music__artist" data-config="nowPlaying.artist">Artist Name</p>
+          <div class="progress" aria-hidden="true"><span></span></div>
+          <div class="progress__time" aria-hidden="true"><span>1:51</span><span data-config="nowPlaying.length">3:20</span></div>
+        </article>
+
+        <!-- GitHub link -->
+        <a class="panel panel--gh panel--link reveal" href="https://github.com/" data-config-href="githubUrl">
+          <div class="halftone" aria-hidden="true"></div>
+          <span class="gh__word">GitHub</span>
+          <span class="gh__user">@<span data-config="github">your-github-username</span></span>
+          <span class="gh__cta">Read my code</span>
+          <span class="arrow-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+        </a>
+
+        <!-- Languages -->
+        <article class="panel panel--lang reveal">
+          <span class="narration narration--tag">Languages I use most</span>
+          <ul class="bars" id="lang-bars"></ul>
+        </article>
+
+        <!-- Contact -->
+        <article class="panel panel--contact reveal" id="contact">
+          <p class="narration">Leave a message after the snore.</p>
+          <ul class="links" id="social-links"></ul>
+          <span class="sfx sfx--zzz" aria-hidden="true">Zzz</span>
+          <svg class="oni oni--sleep" aria-hidden="true"><use href="#oni-sleep"/></svg>
+        </article>
+      </section>
+
+      <!-- ===== Projects (filled from GitHub by script.js) ===== -->
+      <section class="projects" id="projects" aria-labelledby="projects-title">
+        <header class="chapter chapter--banner">
+          <span class="chapter__no" lang="ja">第2話</span>
+          <h2 class="chapter__title" id="projects-title">Projects</h2>
+        </header>
+        <div class="repo-grid" id="repo-grid"></div>
+      </section>
+
+      <footer class="footer">
+        <p class="tsuzuku"><span lang="ja">つづく</span> To be continued</p>
+        <p class="footer__small">© <span id="year">2026</span> <span data-config="name">Your Name</span>. Drawn with HTML, CSS and a lot of screentone.</p>
+      </footer>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
