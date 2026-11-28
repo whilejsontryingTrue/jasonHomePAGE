@@ -227,11 +227,15 @@
             <div class="record"></div>
             <div class="sleeve"><div class="halftone"></div><span>♪</span></div>
           </div>
+          <button class="play-btn" id="play-btn" type="button" aria-label="Play song" hidden>
+            <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>
+            <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+          </button>
           <p class="music__label">On repeat</p>
           <p class="music__title"><a href="#" data-config-href="nowPlaying.url" data-config="nowPlaying.title">Song Title</a></p>
           <p class="music__artist" data-config="nowPlaying.artist">Artist Name</p>
-          <div class="progress" aria-hidden="true"><span></span></div>
-          <div class="progress__time" aria-hidden="true"><span>1:51</span><span data-config="nowPlaying.length">3:20</span></div>
+          <input class="progress" id="music-seek" type="range" min="0" max="100" step="0.1" value="56" aria-label="Song position" disabled>
+          <div class="progress__time" aria-hidden="true"><span id="t-now">1:51</span><span id="t-len" data-config="nowPlaying.length">3:20</span></div>
         </article>
 
         <!-- GitHub link -->
@@ -275,5 +279,6 @@
   </div>
 
   <script src="script.js"></script>
+  <script src="music.js"></script>
 </body>
 </html>

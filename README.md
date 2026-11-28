@@ -11,6 +11,7 @@ Plain HTML, CSS and JavaScript. No build step, no frameworks.
 | `style.css` | All the styling (screentone, speech bubbles, layout) |
 | `script.js` | Your details live in `CONFIG` at the top. It also loads your GitHub data |
 | `favicon.svg` | The little onigiri icon in the browser tab |
+| `music.js` | The music player in the "On repeat" panel. Set `SONG_FILE` to your song |
 
 ## 1. Put in your details
 
@@ -22,6 +23,13 @@ Open `script.js` and edit the `CONFIG` object at the top:
 - `pinnedRepos`: list repo names here if you want to choose which projects appear.
 
 While `github` is still `"your-github-username"`, the page shows sample data so you can see the design.
+
+## Music player
+
+Make a folder called `music` in the repo and put a song in it, for example `music/song.mp3`.
+Then set `SONG_FILE` at the top of `music.js` to that path. The play button, progress bar and spinning record all work from that file.
+Only upload music you're allowed to share, because anyone can download files from a public repo.
+With no file, the button opens `nowPlaying.url` from `script.js` instead (for example a Spotify link), or hides if there's no link.
 
 ## 2. Publish on GitHub Pages
 
