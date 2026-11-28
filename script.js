@@ -7,7 +7,7 @@ const CONFIG = {
   handle: "yourname",                  // short name shown next to the mascot in the sidebar
   github: "whilejsontryingTrue",      // your GitHub username: loads avatar, stats, repos and calendar
 
-  role: "student developer",
+  role: "Software Developer Newbie",
   location: "Selangor",
   about: "I like building small web things and learning new tools. This page collects my projects and notes.",
   hello: "Hope you enjoy your visit!",
@@ -26,14 +26,14 @@ const CONFIG = {
   },
 
   nowPlaying: {
-    title: "Song Title",
-    artist: "Artist Name",
-    length: "3:20",
+    title: "Meditation",
+    artist: "Monoman",
+    length: "11:00",
     url: "#",
   },
 
   socials: [
-    { label: "Email", url: "mailto:you@example.com" },
+    { label: "Email", url: "jasonchong@1utar.my" },
     { label: "X / Twitter", url: "https://x.com/yourname" },
     { label: "LinkedIn", url: "https://www.linkedin.com/in/yourname" },
   ],
